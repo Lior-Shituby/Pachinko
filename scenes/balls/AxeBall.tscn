@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/Ball.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/balls/axe_ball.gd" id="2_script"]
+
+[node name="AxeBall" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+axe_scale = 0.72
+color = Color(0.85, 0.88, 0.95, 1)
+can_rotate = true
+launch_spin = 14.0

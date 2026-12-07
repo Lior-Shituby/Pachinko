@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/Ball.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/balls/splitter_ball.gd" id="2_script"]
+[ext_resource type="PackedScene" path="res://scenes/balls/SplitterPiece.tscn" id="3_piece"]
+
+[node name="SplitterBall" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+piece_scene = ExtResource("3_piece")
+radius = 10.0
+color = Color(0.7, 0.5, 1, 1)
+
+[node name="SplitSound" type="AudioStreamPlayer2D" parent="."]

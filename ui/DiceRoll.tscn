@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dice_roll.gd" id="1_dice_roll"]
+[ext_resource type="Script" path="res://scripts/burst_particles.gd" id="2_burst"]
+
+[node name="DiceRoll" type="CanvasLayer"]
+process_mode = 3
+layer = 5
+
+[node name="Overlay" type="Control" parent="."]
+unique_name_in_owner = true
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dice_roll")
+
+[node name="Burst" type="CPUParticles2D" parent="Overlay"]
+script = ExtResource("2_burst")
+
+[node name="TickSound" type="AudioStreamPlayer" parent="Overlay"]
+
+[node name="ResultSound" type="AudioStreamPlayer" parent="Overlay"]

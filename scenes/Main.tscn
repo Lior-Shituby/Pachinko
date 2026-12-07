@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bdu4wtjcmjqcs"]
+
+[ext_resource type="Script" uid="uid://cdyxlnghvnc0o" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/Board.tscn" id="2_board"]
+[ext_resource type="PackedScene" path="res://scenes/Launcher.tscn" id="3_launcher"]
+[ext_resource type="PackedScene" path="res://ui/HUD.tscn" id="4_hud"]
+[ext_resource type="Script" uid="uid://n30uj7vg1as8" path="res://scripts/shake_camera.gd" id="5_camera"]
+[ext_resource type="Script" uid="uid://4i4tn1to0wq0" path="res://scripts/effects.gd" id="6_effects"]
+[ext_resource type="PackedScene" path="res://ui/DiceRoll.tscn" id="7_dice_roll"]
+[ext_resource type="PackedScene" path="res://ui/Shop.tscn" id="8_shop"]
+
+[node name="Main" type="Node2D" unique_id=1444182468]
+script = ExtResource("1_main")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=489963223]
+position = Vector2(360, 540)
+script = ExtResource("5_camera")
+
+[node name="Board" parent="." unique_id=1985142122 instance=ExtResource("2_board")]
+
+[node name="Launcher" parent="." unique_id=1377964908 instance=ExtResource("3_launcher")]
+position = Vector2(360, 72)
+
+[node name="Effects" type="Node2D" parent="." unique_id=1667265977]
+script = ExtResource("6_effects")
+
+[node name="HUD" parent="." unique_id=1606300293 instance=ExtResource("4_hud")]
+
+[node name="DiceRoll" parent="." unique_id=2083224806 instance=ExtResource("7_dice_roll")]
+
+[node name="Shop" parent="." unique_id=1928374650 instance=ExtResource("8_shop")]

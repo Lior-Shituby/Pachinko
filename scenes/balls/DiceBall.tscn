@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/balls/BlockBall.tscn" id="1_block"]
+[ext_resource type="Script" path="res://scripts/balls/dice_ball.gd" id="2_script"]
+
+[node name="DiceBall" instance=ExtResource("1_block")]
+script = ExtResource("2_script")
+side = 16.0
+launch_spin = 9.0

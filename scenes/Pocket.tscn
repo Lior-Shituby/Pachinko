@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/pocket.gd" id="1_pocket"]
+[ext_resource type="Script" path="res://scripts/burst_particles.gd" id="2_burst"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pocket"]
+size = Vector2(64, 80)
+
+[node name="Pocket" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_pocket")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 95)
+shape = SubResource("RectangleShape2D_pocket")
+
+[node name="Burst" type="CPUParticles2D" parent="."]
+position = Vector2(0, 60)
+script = ExtResource("2_burst")
+
+[node name="ScoreSound" type="AudioStreamPlayer2D" parent="."]
+
+[node name="DeathSound" type="AudioStreamPlayer2D" parent="."]

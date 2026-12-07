@@ -1,0 +1,79 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/launcher.gd" id="1_launcher"]
+[ext_resource type="Script" path="res://scripts/ball_type.gd" id="2_ball_type"]
+[ext_resource type="PackedScene" path="res://scenes/Ball.tscn" id="3_classic"]
+[ext_resource type="PackedScene" path="res://scenes/balls/BlockBall.tscn" id="4_block"]
+[ext_resource type="PackedScene" path="res://scenes/balls/AxeBall.tscn" id="5_axe"]
+[ext_resource type="PackedScene" path="res://scenes/balls/RubberBall.tscn" id="6_rubber"]
+[ext_resource type="PackedScene" path="res://scenes/balls/BombBall.tscn" id="7_bomb"]
+[ext_resource type="PackedScene" path="res://scenes/balls/SplitterBall.tscn" id="8_splitter"]
+[ext_resource type="PackedScene" path="res://scenes/balls/DiceBall.tscn" id="9_dice"]
+
+[sub_resource type="Resource" id="BallType_classic"]
+script = ExtResource("2_ball_type")
+display_name = "Classic"
+scene = ExtResource("3_classic")
+color = Color(1, 0.82, 0.35, 1)
+icon = 0
+description = "The standard ball."
+limited = false
+price = 0
+stock_per_visit = 0
+
+[sub_resource type="Resource" id="BallType_block"]
+script = ExtResource("2_ball_type")
+display_name = "Block"
+scene = ExtResource("4_block")
+color = Color(0.35, 0.9, 0.85, 1)
+icon = 1
+description = "tumbles, falls fast"
+price = 25
+stock_per_visit = 3
+
+[sub_resource type="Resource" id="BallType_axe"]
+script = ExtResource("2_ball_type")
+display_name = "Tomahawk"
+scene = ExtResource("5_axe")
+color = Color(0.85, 0.88, 0.95, 1)
+icon = 2
+description = "spins, head-heavy"
+price = 25
+stock_per_visit = 3
+
+[sub_resource type="Resource" id="BallType_rubber"]
+script = ExtResource("2_ball_type")
+display_name = "Rubber"
+scene = ExtResource("6_rubber")
+color = Color(1, 0.4, 0.65, 1)
+icon = 3
+description = "extra bouncy"
+price = 25
+stock_per_visit = 3
+
+[sub_resource type="Resource" id="BallType_bomb"]
+script = ExtResource("2_ball_type")
+display_name = "Bomb"
+scene = ExtResource("7_bomb")
+color = Color(1, 0.45, 0.2, 1)
+icon = 4
+description = "blasts nearby balls"
+price = 25
+stock_per_visit = 3
+
+[sub_resource type="Resource" id="BallType_splitter"]
+script = ExtResource("2_ball_type")
+display_name = "Splitter"
+scene = ExtResource("8_splitter")
+color = Color(0.7, 0.5, 1, 1)
+icon = 5
+description = "1 ball becomes 3"
+price = 80
+stock_per_visit = 2
+
+[node name="Launcher" type="Node2D"]
+script = ExtResource("1_launcher")
+dice_scene = ExtResource("9_dice")
+arsenal = Array[ExtResource("2_ball_type")]([SubResource("BallType_classic"), SubResource("BallType_block"), SubResource("BallType_axe"), SubResource("BallType_rubber"), SubResource("BallType_bomb"), SubResource("BallType_splitter")])
+
+[node name="FireSound" type="AudioStreamPlayer2D" parent="."]
